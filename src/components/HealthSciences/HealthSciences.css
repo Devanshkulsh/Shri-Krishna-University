@@ -1,0 +1,88 @@
+﻿.health-sciences {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(44px, 5vw, 84px) clamp(20px, 5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 88px);
+  color: var(--navy);
+}
+.health-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.health-kicker span { width: 28px; height: 2px; background: currentColor; }
+.pharmacy-notice .health-kicker { color: var(--red); }
+.pharmacy-notice h2 {
+  margin: 17px 0 9px;
+  font-size: clamp(38px, 4vw, 70px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  font-weight: 780;
+}
+.pharmacy-hindi, .exam-help { color: #526474; }
+.exam-schedule { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 30px 0 24px; }
+.exam-schedule li { position: relative; padding: 15px 8px 0 0; border-top: 1px solid #bdcdd3; }
+.exam-schedule li::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.exam-schedule li:first-child::before { background: var(--red); }
+.exam-schedule span, .exam-schedule small { display: block; font-size: 13px; line-height: 1.5; }
+.exam-schedule strong { display: block; font-size: clamp(17px, 1.4vw, 23px); margin: 3px 0; }
+.exam-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.exam-actions > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
+.exam-actions a:not(.cta) { text-decoration: underline; text-underline-offset: 4px; }
+.exam-help { margin-top: 15px; font-size: 13px; line-height: 1.7; }
+.exam-help a:hover { text-decoration: underline; }
+.ayurveda-feature {
+  --inset: clamp(20px, 2.1vw, 34px);
+  container-type: inline-size;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #ced9dc;
+  border-radius: 6px;
+}
+.ayurveda-cover {
+  display: grid;
+  align-content: end;
+  min-height: 202px;
+  padding: 32px var(--inset) 24px;
+  color: white;
+  background: linear-gradient(90deg, #092b4df2 0%, #092b4dbd 52%, #092b4d45),
+    linear-gradient(0deg, #092b4d94, transparent 55%),
+    url("/sku-campus.webp") center 53% / cover;
+}
+.ayurveda-cover h2 { font-size: clamp(35px, 3vw, 50px); line-height: 1.03; font-weight: 730; letter-spacing: -.04em; }
+.ayurveda-cover p { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+.ayurveda-body { padding: 22px var(--inset) 10px; }
+.ayurveda-programme { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 18px; }
+.ayurveda-programme h3 { font-size: 25px; font-weight: 740; letter-spacing: -.025em; }
+.ayurveda-programme p { max-width: 25ch; margin-top: 3px; color: #465b68; font-size: 15px; line-height: 1.45; }
+.ayurveda-programme dl { margin-top: 4px; border-left: 1px solid #ccd9d7; padding-left: 18px; }
+.ayurveda-programme dt, .ayurveda-hospital small { color: #48605b; font-size: 13px; }
+.ayurveda-programme dd { color: #254f45; font-size: 21px; font-weight: 700; white-space: nowrap; }
+.ayurveda-department-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 700; }
+.ayurveda-feature a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.ayurveda-hospital { display: flex; align-items: center; gap: 14px; padding: 14px var(--inset); background: #f1f6f3; border-top: 1px solid #dae5de; }
+.ayurveda-hospital img { flex: none; border-radius: 50%; object-fit: contain; }
+.ayurveda-hospital strong, .ayurveda-hospital small { display: block; line-height: 1.4; }
+.ayurveda-hospital > svg { flex: none; margin-left: auto; }
+.ayurveda-hospital:focus-visible { outline-offset: -4px; }
+@container (max-width: 340px) {
+  .ayurveda-programme { grid-template-columns: 1fr; gap: 12px; }
+  .ayurveda-programme dl { display: flex; align-items: baseline; gap: 10px; padding: 0; border: 0; }
+}
+@media (max-width: 900px) {
+  .health-sciences { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .exam-schedule { grid-template-columns: 1fr; }
+  .exam-schedule li { padding: 0 0 16px 16px; border: 0; border-left: 1px solid #bdcdd3; }
+  .exam-schedule li::before { top: 6px; left: -4px; }
+  .exam-schedule li:last-child { padding-bottom: 0; }
+}

@@ -1,0 +1,16 @@
+@import "@fontsource-variable/roboto";
+@import "tailwindcss";
+
+@theme { --font-sans: "Roboto Variable", Roboto, sans-serif; }
+:root { --navy:#103766; --blue:#164b91; --red:#ad302c; font-family:var(--font-sans); color:var(--navy); background:#fff; }
+a,button { transition:color .18s,background .18s,transform .18s; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid #397bad; outline-offset:3px; }
+
+.cta { display:inline-flex; align-items:center; gap:12px; padding:15px 19px; background:var(--navy); color:white; border-radius:6px; font-size:15px; font-weight:650; }
+.cta:hover { color:white; background:var(--blue); }
+@media(max-width:700px) {
+  .cta { padding:13px; font-size:13px; }
+}
+@keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }

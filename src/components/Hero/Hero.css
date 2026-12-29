@@ -1,0 +1,47 @@
+.hero {
+  position:relative;
+  display:flex;
+  align-items:center;
+  aspect-ratio:16 / 9;
+  min-height:560px;
+  padding:120px 6.7vw 80px;
+  background-color:#eef6f2;
+  background-image:
+    linear-gradient(to bottom, rgb(248 252 250 / 95%), rgb(248 252 250 / 80%) 76px, transparent 160px),
+    linear-gradient(90deg, rgb(248 252 250 / 96%), rgb(248 252 250 / 84%) 35%, transparent 69%),
+    url('/hero.webp');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.hero-copy { position:relative; width:52%; max-width:860px; animation:rise .65s ease-out both; }
+.eyebrow { font-size:clamp(11px,.87vw,15px); text-transform:uppercase; letter-spacing:.15em; font-weight:750; }
+.eyebrow span { width:29px; height:2px; background:var(--red); }
+.eyebrow i { background:#849893; width:1px; height:12px; }
+.hero h1 { margin:24px 0; font-size:clamp(68px,6.9vw,134px); letter-spacing:-.065em; line-height:.99; font-weight:850; }
+.hero h1 em { position:relative; font-style:normal; color:var(--red); }
+.hero h1 em:after { content:""; position:absolute; left:3%; right:-1%; top:99%; height:6%; background:var(--red); opacity:.65; border-radius:100%; transform:rotate(-3deg); clip-path:polygon(0 60%,24% 10%,71% 0,100% 58%,65% 48%,20% 80%,0 100%); }
+.intro { font-size:clamp(16px,1.25vw,22px); line-height:1.55; max-width:31em; color:#3c535d; }
+.actions { gap:25px; margin-top:28px; }
+.tour { display:inline-flex; align-items:center; gap:12px; font-size:15px; }
+.tour { font-weight:650; }
+.tour span { width:30px; height:30px; display:grid; place-items:center; border:1px solid #8fa9a7; border-radius:50%; }
+
+@media(max-width:700px) {
+ .hero {
+   aspect-ratio:auto;
+   min-height:90svh;
+   align-items:flex-end;
+   padding:clamp(275px,46svh,440px) 6vw 64px;
+   background-image:
+     linear-gradient(to bottom, rgb(248 252 250 / 95%), transparent 110px),
+     linear-gradient(to bottom, transparent 20%, rgb(248 252 250 / 92%) 53%, #f8fcfa 90%),
+     url('/hero.webp');
+   background-position:center, center, 58% top;
+ }
+ .hero-copy { width:100%; }
+ .hero h1 { font-size:clamp(57px,11vw,77px); margin:17px 0 22px; }
+ .intro { font-size:16px; max-width:29em; }
+ .actions { gap:12px 18px; margin-top:18px; }
+ .tour { font-size:13px; }
+}

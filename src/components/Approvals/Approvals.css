@@ -1,0 +1,66 @@
+﻿.approval-section {
+  padding-block: clamp(36px, 4vw, 68px) 20px;
+  background: linear-gradient(180deg, #fff, #f1f6f5 76%, #fff);
+  color: var(--navy);
+}
+.approval-heading {
+  max-width: 1600px;
+  margin: auto;
+  padding-inline: clamp(20px, 5vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.approval-heading h2 {
+  font-size: clamp(29px, 3vw, 50px);
+  letter-spacing: -.045em;
+  font-weight: 750;
+  line-height: 1.12;
+}
+.approval-heading h2 span { color: var(--red); }
+.approval-heading button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #bed0d0;
+  border-radius: 6px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 650;
+}
+.approval-heading button:hover { background: #e3eeeb; }
+.approval-window {
+  max-width: 1720px;
+  margin: auto;
+  overflow: hidden;
+  padding-block: 32px 46px;
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+.approval-track, .approval-row { display: flex; width: max-content; }
+.approval-track { animation: approval-scroll 55s linear infinite; }
+.approval-track[data-paused="true"] { animation-play-state: paused; }
+.approval-row { --spacing: clamp(15px, 2vw, 32px); gap: var(--spacing); padding-right: var(--spacing); }
+.approval-plaque {
+  width: clamp(200px, 18vw, 285px);
+  aspect-ratio: 2.3;
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid #d2dedd;
+  border-radius: 9px;
+  box-shadow: 2px 4px 0 #bfcccc, 4px 13px 19px -10px #21484152;
+  transform: perspective(800px) rotateY(-12deg) rotateX(6deg);
+}
+.approval-plaque img { width: 90%; height: auto; object-fit: contain; }
+@keyframes approval-scroll { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .approval-heading button, .approval-row[aria-hidden="true"] { display: none; }
+  .approval-window { mask-image: none; padding: 24px clamp(20px, 5vw, 80px); max-width: 1600px; }
+  .approval-track { width: 100%; animation: none; }
+  .approval-row { width: 100%; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+  .approval-plaque { width: 100%; transform: none; }
+}
